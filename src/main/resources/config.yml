@@ -1,0 +1,94 @@
+# ---------------------------------------------------------------
+# Worlds (Multiverse names) where players are ALLOWED to run /rtp.
+# In any other world (axe_pvp, crystal_pvp, elytra_mace, ...) /rtp is blocked.
+# Players with rtp.bypass.world can use it everywhere.
+# ---------------------------------------------------------------
+allowed-worlds:
+  - world
+  - world_nether
+  - world_the_end
+
+# ---------------------------------------------------------------
+# Target areas of the random teleport (same layout as your config)
+# ---------------------------------------------------------------
+dimensions:
+  overworld:
+    enabled: true
+    world: world
+    min-x: -5000
+    max-x: 5000
+    min-z: -5000
+    max-z: 5000
+    min-y: 0
+    max-y: 320
+  nether:
+    enabled: true
+    world: world_nether
+    min-x: -2500
+    max-x: 2500
+    min-z: -2500
+    max-z: 2500
+    min-y: 32
+    max-y: 120
+  end:
+    enabled: true
+    world: world_the_end
+    min-x: -5000
+    max-x: 5000
+    min-z: -5000
+    max-z: 5000
+    min-y: 40
+    max-y: 256
+
+teleport:
+  countdown-seconds: 5
+  move-cancel-distance: 2.0
+  max-location-attempts: 80
+
+# ---------------------------------------------------------------
+# GUI (MiniMessage format: https://docs.advntr.dev/minimessage/format.html)
+# ---------------------------------------------------------------
+gui:
+  title: "<dark_gray>RANDOM TELEPORT"
+  rows: 3
+  items:
+    overworld:
+      slot: 11
+      material: GRASS_BLOCK
+      display-name: "Overworld"
+      name: "<green><bold>OVERWORLD"
+      lore:
+        - "<white>CLICK TO TELEPORT TO RANDOM LOCATION"
+    nether:
+      slot: 13
+      material: NETHERRACK
+      display-name: "Nether"
+      name: "<green><bold>NETHER"
+      lore:
+        - "<white>CLICK TO TELEPORT TO RANDOM LOCATION"
+    end:
+      slot: 15
+      material: END_STONE
+      display-name: "End"
+      name: "<green><bold>END"
+      lore:
+        - "<white>CLICK TO TELEPORT TO RANDOM LOCATION"
+
+# ---------------------------------------------------------------
+# Messages. Placeholders: {seconds} {dimension} {x} {y} {z}
+# Leave a message empty ("") to disable it.
+# ---------------------------------------------------------------
+messages:
+  prefix: "<gray>[<green>RTP</green>] "
+  world-not-allowed: "<red>You can't use /rtp in this world."
+  dimension-disabled: "<red>This destination is disabled."
+  world-not-loaded: "<red>The destination world is not loaded."
+  already-teleporting: "<red>You are already teleporting."
+  countdown: "<yellow>Teleporting in <white>{seconds}</white>s... don't move!"
+  cancelled: "<red>Teleport cancelled because you moved."
+  searching: "<gray>Searching for a safe location in the <white>{dimension}</white>..."
+  failed: "<red>Couldn't find a safe location, try again."
+  success: "<green>Teleported to <white>{x}, {y}, {z}</white>."
+  unknown-destination: "<red>Unknown destination. Use: {list}"
+  players-only: "<red>Only players can use this command."
+  reloaded: "<green>Config reloaded."
